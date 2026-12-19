@@ -11,14 +11,30 @@ so nobody forgets.
    - Full-screen map, Vilnius zone polygons in their colours.
    - "My location" button: centre on the user, show nearby zones.
    - Current zone auto-detected from GPS (point-in-polygon, as m.Parking did).
-   - Tap a zone → bottom sheet: colour/name, SMS code, paid hours, price per
-     hour, "paid now / free now".
+   - Tap a zone → **zone card** (see below).
+   - **Zone card** (bottom sheet):
+     - colour / name and SMS code;
+     - status line in large text: **"Paid now · until 20:00"** or
+       **"Free now · paid from Mon 08:00"**;
+     - weekly schedule Mon–Sun with paid hours, today highlighted, free days
+       marked "free" (e.g. yellow: Mon–Fri 8–20, Sat–Sun free);
+     - prices: per hour, minimum charge (e.g. €0.20 / 12 min), blue zone's
+       first-hour price and later hours, EV note;
+     - seasonal rules (lake-side areas paid only 1 May – 30 Sep);
+     - source and date of the tariff data;
+     - "Start here" button (same rules as the main Start button).
 2. **Start** — a big "▲ Start" button at the bottom opens a sheet:
    - car (saved plate, several cars possible),
    - zone (auto-detected or tapped, can be changed),
    - duration: **30 min / 1 h / 2 h / custom** (time picker),
    - estimated price and end time.
    - Confirm → SMS `Start <code> <plate>` to 1332.
+   - **Start is disabled when the zone is free right now** (outside paid
+     hours, free weekday, off-season); the button shows why, e.g.
+     "Free now · paid from Mon 08:00". No SMS can be sent then.
+   - Duration is capped at the end of today's paid period: if the user picks
+     2 h but paid time ends in 40 min, the app shows "paid until 20:00 — the
+     order ends automatically" and does not schedule a Stop after it.
 3. **Active parking**
    - Countdown, end time, zone, car, estimated cost.
    - Buttons: **Stop now**, **Extend** (+30 min / +1 h / custom).
@@ -42,6 +58,24 @@ so nobody forgets.
 - The operator sends a confirmation SMS and hourly reminders; the app does
   not read incoming SMS.
 
+## Tariff data model
+
+One versioned in-app table (JSON) per city, keyed by SMS zone code:
+
+```json
+{
+  "code": "G", "name": "Yellow",
+  "schedule": [{"days": "MON-FRI", "from": "08:00", "to": "20:00"}],
+  "price": {"perHour": 1.00, "minimum": {"amount": 0.20, "minutes": 12}},
+  "season": null,
+  "source": "https://judu.lt/en/?p=71977", "checked": "2026-12-19"
+}
+```
+
+`isPaidNow(zone, time)` and `nextPaidStart(zone, time)` drive both the
+zone card and the Start button. Lithuanian public holidays: rule unknown —
+see open questions.
+
 ## Technical choices (proposal)
 
 - Kotlin + Jetpack Compose, minSdk 26 (same as SendVis).
@@ -54,7 +88,7 @@ so nobody forgets.
   the Stop SMS and checks the send result.
 - No account, no server, no analytics; data (plates) stays on the phone.
 
-## SMS sending — the key decision
+## SMS sending — the key decision (proposal: A)
 
 | | A: fully automatic | B: Play Store compatible |
 |---|---|---|
@@ -68,6 +102,10 @@ Only A meets the "never forget" goal fully. Possible later: two build
 flavours (A for GitHub/F-Droid, B for Play).
 
 ## Open questions
+
+- Public holidays: are zones free on Lithuanian public holidays (yellow and
+  green are Mon–Fri only — what about a holiday on a weekday)?
+- Exact time zone/border rules for zones that share a street.
 
 - White zone: judu.lt lists no SMS code — can it be paid by SMS at all?
 - Dual-SIM: which SIM sends (Start and Stop must come from the same number).
