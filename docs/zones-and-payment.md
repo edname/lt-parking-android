@@ -50,6 +50,7 @@ Observed by the owner with a real Lithuanian SIM:
 | `Start r ABC123` | `ABC123 stovejimas Raudonoji 8-22h Vilnius uzsakytas nuo 2026-12-19 12:17:31 val. Paslaugai sustabdyti siuskite STOP trumpuoju numeriu 1332` |
 | — (about 1 h after start) | `Primename, kad uzsakete ABC123 mokamo stovejimo paslauga. Noredami sustabdyti paslauga siuskite STOP trumpuoju numeriu 1332` |
 | `Stop` | `ABC123 nuo 2026-11-24 15:55:59 mokamo stovėjimo paslauga sustabdyta.` |
+| `Start R ABC123` while an order for the same plate is already running | `Paslauga jau yra užsakyta ABC123. Norėdami užsakyti paslaugą kitam automobiliui rinkite "Start R VN", kur R-rinkliavos zonos pirmoji raidė, VN-valst. nr.` — no new order; the running one continues (observed 2026-12-19 when LT Parking 0.1.2 sent Start over a manual order) |
 
 - Zone code and plate are case-insensitive; the reply echoes the plate in
   upper case, the zone name and its paid hours.
