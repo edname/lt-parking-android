@@ -45,7 +45,7 @@ Vilnius first, then other Lithuanian cities.
   notification permission, Lithuanian UI on screen, phone reboot during an
   order.
 
-- 2026-12-19, owner's phone (Samsung, sideloaded 0.1.1 from a browser):
+- 2026-12-19, owner's phone (GrapheneOS, sideloaded 0.1.1 from a browser):
   pressing Start showed the system dialog "App was denied access to SMS" —
   Android's *restricted settings* for sideloaded apps; the runtime request
   is refused without asking. Fix: the app's dialog now explains the steps
