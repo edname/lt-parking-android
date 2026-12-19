@@ -11,7 +11,6 @@
     <string name="retry">Bandyti dar</string>
     <string name="my_location">Mano vieta</string>
     <string name="start">Start</string>
-    <string name="no_zone_here">Esate ne mokamoje zonoje — čia stovėti nemokama.</string>
 
     <string name="sms_code">SMS kodas %1$s</string>
     <string name="lot_no_sms">Aikštelė: mokėjimas SMS žinute aikštelėms neskelbiamas. Žiūrėkite ženklus vietoje.</string>

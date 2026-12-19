@@ -13,7 +13,6 @@
     <string name="retry">Retry</string>
     <string name="my_location">My location</string>
     <string name="start">Start</string>
-    <string name="no_zone_here">You are not in a paid zone — parking here is free.</string>
 
     <string name="sms_code">SMS code %1$s</string>
     <string name="lot_no_sms">Car park: payment by SMS is not published for car parks. Check the signs on site.</string>

@@ -101,7 +101,8 @@ fun MainScreen() {
     var selected by remember { mutableStateOf<ZonePolygon?>(null) }
     var showZone by remember { mutableStateOf(false) }
     var showStart by remember { mutableStateOf(false) }
-    var noZoneHere by remember { mutableStateOf(false) }
+    // Zone under the user's position: only a default for Start, nothing opens by itself.
+    var locationZone by remember { mutableStateOf<ZonePolygon?>(null) }
     var locationOn by remember { mutableStateOf(hasLocation(context)) }
     var recenter by remember { mutableIntStateOf(0) }
     var now by remember { mutableStateOf(ParkingController.now()) }
@@ -129,11 +130,7 @@ fun MainScreen() {
                 showZone = hit != null
             },
             onLocation = { loc ->
-                if (loc != null) {
-                    val hit = zones?.index?.find(loc.latitude, loc.longitude)
-                    selected = hit
-                    if (hit != null) showZone = true else noZoneHere = true
-                }
+                if (loc != null) locationZone = zones?.index?.find(loc.latitude, loc.longitude)
             },
             modifier = Modifier.fillMaxSize(),
         )
@@ -179,19 +176,11 @@ fun MainScreen() {
 
     if (showStart) {
         ModalBottomSheet(onDismissRequest = { showStart = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-            StartSheet(zone?.zone, store, now) { color, plate, minutes ->
+            StartSheet((zone ?: locationZone)?.zone, store, now) { color, plate, minutes ->
                 ParkingController.start(context, color, plate, minutes)
                 showStart = false
             }
         }
-    }
-
-    if (noZoneHere) {
-        AlertDialog(
-            onDismissRequest = { noZoneHere = false },
-            confirmButton = { TextButton(onClick = { noZoneHere = false }) { Text("OK") } },
-            text = { Text(stringResource(R.string.no_zone_here)) },
-        )
     }
 }
 
