@@ -73,6 +73,7 @@ import io.github.edname.ltparking.parking.ParkingController
 import io.github.edname.ltparking.parking.ParkingStore
 import io.github.edname.ltparking.parking.Session
 import io.github.edname.ltparking.parking.SmsSender
+import io.github.edname.ltparking.parking.Confirmation
 import io.github.edname.ltparking.parking.SmsStatus
 import io.github.edname.ltparking.tariff.PaidState
 import io.github.edname.ltparking.tariff.Tariffs
@@ -357,6 +358,7 @@ private fun StartSheet(
             onClick = {
                 val perms = buildList {
                     add(Manifest.permission.SEND_SMS)
+                    add(Manifest.permission.RECEIVE_SMS)
                     if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
                 }
                 val missing = perms.filter { ContextCompat.checkSelfPermission(context, it) != PackageManager.PERMISSION_GRANTED }
@@ -453,16 +455,28 @@ private fun ActiveParkingCard(s: Session, now: ZonedDateTime) {
                 else stringResource(R.string.summary_ends_itself, hhmm(end)),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            val readsReplies = ContextCompat.checkSelfPermission(context, Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
             Text(
-                stringResource(
-                    when (s.startSms) {
-                        SmsStatus.SENDING -> R.string.sms_sending
-                        SmsStatus.SENT -> R.string.sms_sent
-                        SmsStatus.FAILED -> R.string.sms_failed
+                when (s.startSms) {
+                    SmsStatus.SENDING -> stringResource(R.string.sms_sending)
+                    SmsStatus.FAILED -> stringResource(R.string.sms_failed)
+                    SmsStatus.SENT -> when {
+                        s.confirmation == Confirmation.CONFIRMED -> stringResource(R.string.sms_confirmed)
+                        s.confirmation == Confirmation.ALREADY_RUNNING -> stringResource(R.string.sms_already_running, hhmm(end))
+                        readsReplies -> stringResource(R.string.sms_waiting_reply)
+                        else -> stringResource(R.string.sms_sent)
                     }
-                ),
+                },
                 style = MaterialTheme.typography.bodySmall,
+                color = if (s.confirmation == Confirmation.CONFIRMED) Color(0xFF1B8A3A) else Color.Unspecified,
             )
+            s.unknownReply?.let {
+                Text(
+                    stringResource(R.string.service_reply, SmsSender.NUMBER, it),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { ParkingController.extend(context, 30) }) { Text("+30 min") }

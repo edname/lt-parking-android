@@ -87,6 +87,30 @@ object ParkingController {
         Notifications.alert(context, Notifications.Alert.ENDED)
     }
 
+    /**
+     * 1332 says this car already had an order (started outside the app). The service keeps that
+     * order until Stop, so make sure the app sends Stop even where it planned to let it end.
+     */
+    fun adoptRunning(context: Context) {
+        val store = ParkingStore.get(context)
+        val s = store.session.value ?: return
+        val updated = s.copy(confirmation = Confirmation.ALREADY_RUNNING, stopAtMillis = s.stopAtMillis ?: s.endsAtMillis)
+        store.setSession(updated)
+        scheduleAlarms(context, updated)
+        Notifications.showActive(context, updated)
+        Notifications.alert(context, Notifications.Alert.ALREADY_RUNNING, hhmm(updated.stopAtMillis!!))
+    }
+
+    /** 1332 confirmed a Stop that the app did not send (for example from the SMS app). */
+    fun stoppedElsewhere(context: Context) {
+        cancelAlarms(context)
+        ParkingStore.get(context).setSession(null)
+        Notifications.cancelActive(context)
+        Notifications.alert(context, Notifications.Alert.STOPPED_ELSEWHERE)
+    }
+
+    private fun hhmm(ms: Long) = Notifications.hhmm(ms)
+
     fun scheduleStopRetry(context: Context, attempt: Int) {
         val pi = alarmIntent(context, ACTION_STOP_RETRY, attempt)
         setAlarm(context, System.currentTimeMillis() + RETRY_DELAY_MS, pi)

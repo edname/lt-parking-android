@@ -54,6 +54,20 @@ Vilnius first, then other Lithuanian cities.
 - "My location" now only centres the map; the zone under the user is just
   the default zone for Start (owner's feedback).
 
+- Owner's first real Start from the app (0.1.2, red zone) went out over an
+  order the owner had started by hand at 12:17; 1332 replied "Paslauga jau yra
+  užsakyta …" and the app did not know. **0.1.3** reads 1332 replies
+  (`RECEIVE_SMS`, sender filter `1332`, `ReplyParser` + `SmsReplyReceiver`):
+  - "uzsakytas nuo" → session *confirmed* (green line on the card);
+  - "jau yra užsakyta" → session marked *already running*, Stop is always sent
+    at the end (even where the plan would let the paid period end it);
+  - "sustabdyta" with no session → "1332 confirmed: parking stopped";
+    with a session older than 1 min whose start is before the stop time →
+    stopped outside the app, session ended, alarms cancelled;
+  - reminder ignored; anything else shown as "Message from 1332" and on the card.
+  Verified on the emulator with `adb emu sms send 1332 …` for every case;
+  6 parser unit tests. Not yet seen on a real phone.
+
 ## Open questions
 
 - Are the ArcGIS zone boundaries up to date with the latest boundary changes?

@@ -12,6 +12,9 @@ import org.json.JSONObject
 /** State of the last SMS the app tried to send. */
 enum class SmsStatus { SENDING, SENT, FAILED }
 
+/** What the 1332 service answered to Start (known only with the RECEIVE_SMS permission). */
+enum class Confirmation { WAITING, CONFIRMED, ALREADY_RUNNING }
+
 /**
  * An active parking order. [stopAtMillis] is when the app sends Stop; null means the order ends
  * by itself at [endsAtMillis] (end of the zone's paid period).
@@ -23,12 +26,17 @@ data class Session(
     val endsAtMillis: Long,
     val stopAtMillis: Long?,
     val startSms: SmsStatus,
+    val confirmation: Confirmation = Confirmation.WAITING,
+    /** Last 1332 reply the app did not recognise, shown to the user as is. */
+    val unknownReply: String? = null,
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("zone", zone.name).put("plate", plate)
         .put("startedAt", startedAtMillis).put("endsAt", endsAtMillis)
         .put("stopAt", stopAtMillis ?: JSONObject.NULL)
         .put("startSms", startSms.name)
+        .put("confirmation", confirmation.name)
+        .put("unknownReply", unknownReply ?: JSONObject.NULL)
 
     companion object {
         fun fromJson(o: JSONObject) = Session(
@@ -38,6 +46,8 @@ data class Session(
             endsAtMillis = o.getLong("endsAt"),
             stopAtMillis = if (o.isNull("stopAt")) null else o.getLong("stopAt"),
             startSms = SmsStatus.valueOf(o.optString("startSms", SmsStatus.SENT.name)),
+            confirmation = runCatching { Confirmation.valueOf(o.getString("confirmation")) }.getOrDefault(Confirmation.WAITING),
+            unknownReply = if (o.isNull("unknownReply")) null else o.optString("unknownReply"),
         )
     }
 }

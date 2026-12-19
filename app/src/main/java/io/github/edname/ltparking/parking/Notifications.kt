@@ -24,8 +24,9 @@ object Notifications {
     private const val CHANNEL_ALERTS = "alerts"
     private const val ID_ACTIVE = 1
     private const val ID_ALERT = 2
+    private const val ID_SERVICE = 3
 
-    enum class Alert { START_FAILED, STOPPED, STOP_FAILED, ENDED }
+    enum class Alert { START_FAILED, STOPPED, STOP_FAILED, ENDED, ALREADY_RUNNING, STOPPED_ELSEWHERE, STOP_CONFIRMED }
 
     private val HHMM = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -54,7 +55,13 @@ object Notifications {
         val n = NotificationCompat.Builder(context, CHANNEL_ACTIVE)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.notif_active_title, zoneName(context, s.zone), s.plate))
-            .setContentText(text)
+            .setContentText(
+                when (s.confirmation) {
+                    Confirmation.CONFIRMED -> context.getString(R.string.confirmed_prefix, text)
+                    Confirmation.ALREADY_RUNNING -> context.getString(R.string.already_running_prefix, text)
+                    Confirmation.WAITING -> text
+                }
+            )
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setWhen(s.endsAtMillis)
@@ -86,18 +93,22 @@ object Notifications {
         notify(context, ID_ALERT, n)
     }
 
-    fun alert(context: Context, alert: Alert) {
+    fun alert(context: Context, alert: Alert, vararg args: Any) {
         val (title, text) = when (alert) {
             Alert.START_FAILED -> R.string.alert_start_failed_title to R.string.alert_start_failed_text
             Alert.STOPPED -> R.string.alert_stopped_title to R.string.alert_stopped_text
             Alert.STOP_FAILED -> R.string.alert_stop_failed_title to R.string.alert_stop_failed_text
             Alert.ENDED -> R.string.alert_ended_title to R.string.alert_ended_text
+            Alert.ALREADY_RUNNING -> R.string.alert_already_running_title to R.string.alert_already_running_text
+            Alert.STOPPED_ELSEWHERE -> R.string.alert_stopped_elsewhere_title to R.string.alert_stopped_elsewhere_text
+            Alert.STOP_CONFIRMED -> R.string.alert_stopped_title to R.string.alert_stop_confirmed_text
         }
+        val body = context.getString(text, *args)
         val b = NotificationCompat.Builder(context, CHANNEL_ALERTS)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(title))
-            .setContentText(context.getString(text))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(context.getString(text)))
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setAutoCancel(true)
             .setContentIntent(openApp(context))
         if (alert == Alert.STOP_FAILED) {
@@ -108,6 +119,19 @@ object Notifications {
             b.addAction(0, context.getString(R.string.action_open_sms), pi)
         }
         notify(context, ID_ALERT, b.build())
+    }
+
+    /** A 1332 reply the app does not understand (an error, a new format): show it as is. */
+    fun serviceMessage(context: Context, text: String) {
+        val n = NotificationCompat.Builder(context, CHANNEL_ALERTS)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.alert_service_message_title, SmsSender.NUMBER))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setContentIntent(openApp(context))
+            .build()
+        notify(context, ID_SERVICE, n)
     }
 
     private fun notify(context: Context, id: Int, n: android.app.Notification) {

@@ -94,7 +94,7 @@ see open questions.
 |---|---|---|
 | Start | app sends SMS itself | opens SMS app prefilled, user taps Send |
 | Auto-stop | app sends `Stop` itself at the end | notification at the end, user taps → prefilled `Stop` → Send |
-| Permission | `SEND_SMS` | none |
+| Permission | `SEND_SMS` + `RECEIVE_SMS` (replies from 1332 only) | none |
 | Google Play | **not allowed** (SMS permissions only for default SMS apps) | allowed |
 | Distribution | GitHub releases, F-Droid (like SendVis) | Google Play + others |
 

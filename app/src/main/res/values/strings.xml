@@ -83,4 +83,16 @@
     <string name="action_open_sms">Send Stop</string>
     <string name="alert_ended_title">Paid time ended</string>
     <string name="alert_ended_text">The parking order ended by itself at the end of the paid time.</string>
+    <string name="alert_already_running_title">Parking was already running</string>
+    <string name="alert_already_running_text">1332: this car already had a parking order (started outside the app), so no new one was made. It keeps running; the app will send Stop at %1$s.</string>
+    <string name="alert_stopped_elsewhere_title">Parking stopped</string>
+    <string name="alert_stopped_elsewhere_text">1332 confirmed a Stop sent outside the app. The app ended this parking.</string>
+    <string name="alert_stop_confirmed_text">1332 confirmed: parking stopped.</string>
+    <string name="alert_service_message_title">Message from %1$s</string>
+    <string name="confirmed_prefix">Confirmed · %1$s</string>
+    <string name="already_running_prefix">Already running · %1$s</string>
+    <string name="sms_waiting_reply">Start SMS sent, waiting for the 1332 reply…</string>
+    <string name="sms_confirmed">Confirmed by 1332.</string>
+    <string name="sms_already_running">1332: parking for this car was already running (started earlier). The app will stop it at %1$s.</string>
+    <string name="service_reply">%1$s replied: %2$s</string>
 </resources>

@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Variant A: the app sends the Start / Stop SMS itself (not allowed on Google Play). -->
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- Only to read the replies from 1332 (confirmation, "already running", errors). -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -33,6 +35,14 @@
 
         <receiver android:name=".parking.ParkingAlarmReceiver" android:exported="false" />
         <receiver android:name=".parking.SmsSentReceiver" android:exported="false" />
+        <receiver
+            android:name=".parking.SmsReplyReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
         <!-- Exported only so the system can deliver these protected broadcasts. -->
         <receiver android:name=".parking.BootReceiver" android:exported="true">
             <intent-filter>

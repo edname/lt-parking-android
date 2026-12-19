@@ -45,6 +45,10 @@ Android 13+ blocks the SMS permission for apps installed from a browser
 Allow restricted settings*, then *Permissions → SMS → Allow*. The app shows
 these steps when the permission is missing.
 
+The SMS permission covers two things: sending `Start`/`Stop` to 1332 and
+reading the replies **from 1332 only** (confirmed / already running / stopped /
+error). Other messages are ignored; nothing leaves the phone.
+
 ## Build
 
 Requires JDK 17+ and the Android SDK.

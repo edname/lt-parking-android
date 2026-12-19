@@ -81,4 +81,16 @@
     <string name="action_open_sms">Siųsti Stop</string>
     <string name="alert_ended_title">Mokamas laikas baigėsi</string>
     <string name="alert_ended_text">Stovėjimo užsakymas baigėsi savaime pasibaigus mokamam laikui.</string>
+    <string name="alert_already_running_title">Stovėjimas jau vyko</string>
+    <string name="alert_already_running_text">1332: šiam automobiliui stovėjimas jau buvo užsakytas (ne per programą), todėl naujas nesukurtas. Jis tęsiasi; programa išsiųs Stop %1$s.</string>
+    <string name="alert_stopped_elsewhere_title">Stovėjimas baigtas</string>
+    <string name="alert_stopped_elsewhere_text">1332 patvirtino Stop, išsiųstą ne per programą. Programa šį stovėjimą užbaigė.</string>
+    <string name="alert_stop_confirmed_text">1332 patvirtino: stovėjimas sustabdytas.</string>
+    <string name="alert_service_message_title">Žinutė iš %1$s</string>
+    <string name="confirmed_prefix">Patvirtinta · %1$s</string>
+    <string name="already_running_prefix">Jau vyko · %1$s</string>
+    <string name="sms_waiting_reply">Start SMS išsiųstas, laukiama 1332 atsakymo…</string>
+    <string name="sms_confirmed">1332 patvirtino.</string>
+    <string name="sms_already_running">1332: šiam automobiliui stovėjimas jau vyko (pradėtas anksčiau). Programa jį sustabdys %1$s.</string>
+    <string name="service_reply">%1$s atsakė: %2$s</string>
 </resources>
