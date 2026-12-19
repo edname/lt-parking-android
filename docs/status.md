@@ -26,6 +26,25 @@ Vilnius first, then other Lithuanian cities.
   downloaded at runtime as a SQLite DB, zone auto-detection by GPS.
   Conclusion: keep the SMS + public ArcGIS approach.
 
+- **App v0.1.0** (`app/`, Kotlin + Compose, MapLibre with OpenFreeMap tiles,
+  variant A: the app sends SMS itself). Verified on the `sendvis_test`
+  emulator (Android 10, API 29), SMS stays inside the emulator:
+  - zones load from ArcGIS and are drawn in colour; "My location" detects
+    the zone (blue in the Old Town) and opens the zone card;
+  - zone card: status line, weekly paid hours with today in bold, prices;
+    yellow zone on Saturday shows "Free now · paid from Mon 08:00" and the
+    Start button is disabled;
+  - Start (blue, 30 min) sent `Start M ABC123` to 1332, active card shows
+    end time and minutes left; Stop and reminder alarms were scheduled;
+  - +30 min moved the Stop alarm (rounding bug found and fixed);
+  - with the clock moved to the Stop time the app sent `Stop` to 1332 by
+    itself and showed "Parking stopped".
+  - Unit tests: 14 (tariff schedule, prices, plans, point-in-polygon).
+- Not tested yet: a real phone with a real SIM (real SMS, operator
+  confirmation), Android 12+ exact-alarm permission flow, Android 13+
+  notification permission, Lithuanian UI on screen, phone reboot during an
+  order.
+
 ## Open questions
 
 - Are the ArcGIS zone boundaries up to date with the latest boundary changes?

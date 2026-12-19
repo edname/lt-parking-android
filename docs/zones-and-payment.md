@@ -44,11 +44,11 @@ Source: https://judu.lt/en/for-drivers/by-sending-sms/
 
 | Zone | Paid hours | Price |
 |---|---|---|
-| Blue | Mon–Sun 0–24 | €0.70 first hour, then €3.50 / €4.00 per hour |
-| Red | Mon–Sat 8–22 | €2.50 / h |
-| Yellow | Mon–Fri 8–20 | €1.00 / h |
-| Green | Mon–Fri 8–18 | €0.50 / h |
-| White | Mon–Sun 0–24 | €0.20 / h |
+| Blue | Mon–Sun 0–24 | €3.50 first hour, €4.00 each next hour (billed per 12 min: €0.70 / €0.80) |
+| Red | Mon–Sat 8–22 | €2.50 / h (€0.50 / 12 min) |
+| Yellow | Mon–Fri 8–20 | €1.00 / h (€0.20 / 12 min) |
+| Green | Mon–Fri 8–18 | €0.50 / h (€0.10 / 12 min) |
+| White | Mon–Sun 0–24 | €0.20 / h (€0.10 / 30 min) |
 
 Summer (1 May – 30 Sep), Mon–Sun 8–20: paid near Karačiūnų, Žaliųjų Ežerų,
 Balžio and Vaidilutės streets (lakes / beach).

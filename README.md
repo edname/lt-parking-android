@@ -13,7 +13,7 @@ the short number 1332. Other cities will follow.
 
 ## Status
 
-Research phase — see [`docs/status.md`](docs/status.md).
+Early development (v0.1.0, Vilnius) — see [`docs/status.md`](docs/status.md).
 
 ## How payment works (Vilnius)
 
@@ -36,6 +36,16 @@ not stored in this repository; download them with:
 ```sh
 scripts/fetch-zones.sh
 ```
+
+## Build
+
+Requires JDK 17+ and the Android SDK.
+
+```sh
+./gradlew testDebugUnitTest assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/`.
 
 ## License
 

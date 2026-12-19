@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">LT Parking</string>
+
+    <string name="zone_blue">Blue zone</string>
+    <string name="zone_red">Red zone</string>
+    <string name="zone_yellow">Yellow zone</string>
+    <string name="zone_green">Green zone</string>
+    <string name="zone_lot">Car park</string>
+
+    <string name="zones_loading">Loading zones…</string>
+    <string name="zones_error">Could not load zones.</string>
+    <string name="retry">Retry</string>
+    <string name="my_location">My location</string>
+    <string name="start">Start</string>
+    <string name="no_zone_here">You are not in a paid zone — parking here is free.</string>
+
+    <string name="sms_code">SMS code %1$s</string>
+    <string name="lot_no_sms">Car park: payment by SMS is not published for car parks. Check the signs on site.</string>
+    <string name="tomorrow_at">tomorrow %1$s</string>
+    <string name="state_paid_nonstop">Paid now · 24/7</string>
+    <string name="state_paid_until">Paid now · until %1$s</string>
+    <string name="state_free_until">Free now · paid from %1$s</string>
+    <string name="schedule">Paid hours</string>
+    <string name="free_all_day">free</string>
+    <string name="prices">Prices</string>
+    <string name="price_first_hour">First hour: %1$s</string>
+    <string name="price_later_hours">Each next hour: %1$s</string>
+    <string name="price_per_hour">%1$s per hour</string>
+    <string name="price_step">Charged per started %2$d min (%1$s).</string>
+    <string name="blue_ev_note">Electric vehicles with a permit: first hour free.</string>
+    <string name="lakes_note">Lake-side areas (Balžis, Žalieji ežerai, Karačiūnai, Valakampiai): paid only 1 May – 30 Sep, every day 8–20.</string>
+    <string name="tariff_source">Source: judu.lt, checked %1$s. Signs on site prevail.</string>
+    <string name="start_here">Start here</string>
+
+    <string name="start_title">Start parking</string>
+    <string name="pick_zone_first">Tap a zone on the map or press “My location” first.</string>
+    <string name="car_plate">Licence plate</string>
+    <string name="duration">How long</string>
+    <string name="custom">Until…</string>
+    <string name="duration_min">%1$d min</string>
+    <string name="duration_h">%1$d h</string>
+    <string name="duration_h_min">%1$d h %2$d min</string>
+    <string name="cannot_start_free">The zone is free now — nothing to pay.</string>
+    <string name="summary_until">Until %1$s · about %2$s</string>
+    <string name="summary_auto_stop">The app will send Stop automatically at the end.</string>
+    <string name="summary_ends_itself">Paid time ends at %1$s — the order ends by itself.</string>
+    <string name="sms_preview">SMS “%1$s” to %2$s. You pay through your mobile operator.</string>
+    <string name="operator_fee_note">Lithuanian phone numbers only. Your operator may add a service fee and sends a confirmation SMS.</string>
+    <string name="start_send_sms">Start — send SMS</string>
+    <string name="pick_end_time">Park until</string>
+    <string name="cancel">Cancel</string>
+    <string name="exact_title">Allow exact alarms</string>
+    <string name="exact_text">To send Stop exactly on time, allow “Alarms &amp; reminders” for LT Parking. Without it Android may send Stop a few minutes late.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="start_anyway">Start anyway</string>
+    <string name="sms_denied">LT Parking needs permission to send SMS to start and stop parking.</string>
+
+    <string name="active_until">Until %1$s · %2$s left</string>
+    <string name="sms_sending">Sending Start SMS…</string>
+    <string name="sms_sent">Start SMS sent. Wait for the operator’s confirmation.</string>
+    <string name="sms_failed">Start SMS failed.</string>
+    <string name="confirm_stop">Send Stop now and end the parking?</string>
+
+    <string name="channel_active">Active parking</string>
+    <string name="channel_alerts">Parking alerts</string>
+    <string name="notif_active_title">%1$s · %2$s</string>
+    <string name="notif_active_auto_stop">Until %1$s · Stop will be sent automatically</string>
+    <string name="notif_active_ends_itself">Until %1$s · ends by itself</string>
+    <string name="action_stop_now">Stop now</string>
+    <string name="action_extend_30">+30 min</string>
+    <string name="action_extend_60">+1 h</string>
+    <string name="notif_reminder_title">Parking ends soon</string>
+    <string name="notif_reminder_auto_stop">%1$d min left. Stop will be sent at %2$s — extend?</string>
+    <string name="notif_reminder_ends_itself">%1$d min left. Paid time ends at %2$s.</string>
+    <string name="alert_start_failed_title">Parking NOT started</string>
+    <string name="alert_start_failed_text">The Start SMS could not be sent. Check your signal and try again.</string>
+    <string name="alert_stopped_title">Parking stopped</string>
+    <string name="alert_stopped_text">Stop SMS sent. Wait for the operator’s confirmation.</string>
+    <string name="alert_stop_failed_title">Stop SMS FAILED</string>
+    <string name="alert_stop_failed_text">Parking is still running. Send “Stop” to 1332 yourself.</string>
+    <string name="action_open_sms">Send Stop</string>
+    <string name="alert_ended_title">Paid time ended</string>
+    <string name="alert_ended_text">The parking order ended by itself at the end of the paid time.</string>
+</resources>

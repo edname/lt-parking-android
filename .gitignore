@@ -13,3 +13,16 @@ data/*.geojson
 preview/
 
 .DS_Store
+
+# Android / Gradle
+.gradle/
+build/
+/local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+*.p12
+*.pem
+keystore.properties
+/dist/

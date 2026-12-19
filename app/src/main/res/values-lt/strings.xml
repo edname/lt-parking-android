@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zone_blue">Mėlynoji zona</string>
+    <string name="zone_red">Raudonoji zona</string>
+    <string name="zone_yellow">Geltonoji zona</string>
+    <string name="zone_green">Žalioji zona</string>
+    <string name="zone_lot">Aikštelė</string>
+
+    <string name="zones_loading">Įkeliamos zonos…</string>
+    <string name="zones_error">Nepavyko įkelti zonų.</string>
+    <string name="retry">Bandyti dar</string>
+    <string name="my_location">Mano vieta</string>
+    <string name="start">Start</string>
+    <string name="no_zone_here">Esate ne mokamoje zonoje — čia stovėti nemokama.</string>
+
+    <string name="sms_code">SMS kodas %1$s</string>
+    <string name="lot_no_sms">Aikštelė: mokėjimas SMS žinute aikštelėms neskelbiamas. Žiūrėkite ženklus vietoje.</string>
+    <string name="tomorrow_at">rytoj %1$s</string>
+    <string name="state_paid_nonstop">Mokama dabar · visą parą</string>
+    <string name="state_paid_until">Mokama dabar · iki %1$s</string>
+    <string name="state_free_until">Nemokama dabar · mokama nuo %1$s</string>
+    <string name="schedule">Mokamas laikas</string>
+    <string name="free_all_day">nemokama</string>
+    <string name="prices">Kainos</string>
+    <string name="price_first_hour">Pirma valanda: %1$s</string>
+    <string name="price_later_hours">Kiekviena kita valanda: %1$s</string>
+    <string name="price_per_hour">%1$s už valandą</string>
+    <string name="price_step">Skaičiuojama už kiekvienas pradėtas %2$d min (%1$s).</string>
+    <string name="blue_ev_note">Elektromobiliams su leidimu pirma valanda nemokama.</string>
+    <string name="lakes_note">Prie ežerų (Balžio, Žaliųjų ežerų, Karačiūnų, Valakampių): mokama tik gegužės 1 – rugsėjo 30 d., kasdien 8–20.</string>
+    <string name="tariff_source">Šaltinis: judu.lt, tikrinta %1$s. Vietoje galioja ženklai.</string>
+    <string name="start_here">Pradėti čia</string>
+
+    <string name="start_title">Pradėti stovėjimą</string>
+    <string name="pick_zone_first">Pirma paspauskite zoną žemėlapyje arba „Mano vieta“.</string>
+    <string name="car_plate">Automobilio numeris</string>
+    <string name="duration">Kiek laiko</string>
+    <string name="custom">Iki…</string>
+    <string name="duration_min">%1$d min</string>
+    <string name="duration_h">%1$d val.</string>
+    <string name="duration_h_min">%1$d val. %2$d min</string>
+    <string name="cannot_start_free">Zona dabar nemokama — mokėti nereikia.</string>
+    <string name="summary_until">Iki %1$s · apie %2$s</string>
+    <string name="summary_auto_stop">Pabaigoje programa pati išsiųs Stop.</string>
+    <string name="summary_ends_itself">Mokamas laikas baigiasi %1$s — užsakymas baigsis savaime.</string>
+    <string name="sms_preview">SMS „%1$s“ numeriu %2$s. Mokate per mobiliojo ryšio operatorių.</string>
+    <string name="operator_fee_note">Tik Lietuvos numeriams. Operatorius gali taikyti paslaugos mokestį ir atsiunčia patvirtinimo SMS.</string>
+    <string name="start_send_sms">Start — siųsti SMS</string>
+    <string name="pick_end_time">Stovėti iki</string>
+    <string name="cancel">Atšaukti</string>
+    <string name="exact_title">Leiskite tikslius žadintuvus</string>
+    <string name="exact_text">Kad Stop būtų išsiųstas laiku, leiskite LT Parking „Žadintuvai ir priminimai“. Be šio leidimo Android gali Stop išsiųsti keliomis minutėmis vėliau.</string>
+    <string name="open_settings">Atidaryti nustatymus</string>
+    <string name="start_anyway">Vis tiek pradėti</string>
+    <string name="sms_denied">LT Parking reikia leidimo siųsti SMS, kad galėtų pradėti ir baigti stovėjimą.</string>
+
+    <string name="active_until">Iki %1$s · liko %2$s</string>
+    <string name="sms_sending">Siunčiamas Start SMS…</string>
+    <string name="sms_sent">Start SMS išsiųstas. Laukite operatoriaus patvirtinimo.</string>
+    <string name="sms_failed">Start SMS išsiųsti nepavyko.</string>
+    <string name="confirm_stop">Išsiųsti Stop dabar ir baigti stovėjimą?</string>
+
+    <string name="channel_active">Aktyvus stovėjimas</string>
+    <string name="channel_alerts">Stovėjimo pranešimai</string>
+    <string name="notif_active_title">%1$s · %2$s</string>
+    <string name="notif_active_auto_stop">Iki %1$s · Stop bus išsiųstas automatiškai</string>
+    <string name="notif_active_ends_itself">Iki %1$s · baigsis savaime</string>
+    <string name="action_stop_now">Stop dabar</string>
+    <string name="action_extend_30">+30 min</string>
+    <string name="action_extend_60">+1 val.</string>
+    <string name="notif_reminder_title">Stovėjimas tuoj baigsis</string>
+    <string name="notif_reminder_auto_stop">Liko %1$d min. Stop bus išsiųstas %2$s — pratęsti?</string>
+    <string name="notif_reminder_ends_itself">Liko %1$d min. Mokamas laikas baigiasi %2$s.</string>
+    <string name="alert_start_failed_title">Stovėjimas NEPRADĖTAS</string>
+    <string name="alert_start_failed_text">Start SMS išsiųsti nepavyko. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="alert_stopped_title">Stovėjimas baigtas</string>
+    <string name="alert_stopped_text">Stop SMS išsiųstas. Laukite operatoriaus patvirtinimo.</string>
+    <string name="alert_stop_failed_title">Stop SMS NEIŠSIŲSTAS</string>
+    <string name="alert_stop_failed_text">Stovėjimas vis dar tęsiasi. Išsiųskite „Stop“ numeriu 1332 patys.</string>
+    <string name="action_open_sms">Siųsti Stop</string>
+    <string name="alert_ended_title">Mokamas laikas baigėsi</string>
+    <string name="alert_ended_text">Stovėjimo užsakymas baigėsi savaime pasibaigus mokamam laikui.</string>
+</resources>
