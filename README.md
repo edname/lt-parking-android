@@ -37,6 +37,14 @@ not stored in this repository; download them with:
 scripts/fetch-zones.sh
 ```
 
+## Install
+
+Download the APK from [Releases](https://github.com/edname/lt-parking-android/releases).
+Android 13+ blocks the SMS permission for apps installed from a browser
+("restricted setting"). To allow it: *Settings → Apps → LT Parking → ⋮ →
+Allow restricted settings*, then *Permissions → SMS → Allow*. The app shows
+these steps when the permission is missing.
+
 ## Build
 
 Requires JDK 17+ and the Android SDK.

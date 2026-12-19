@@ -409,10 +409,22 @@ private fun StartSheet(
     }
 
     if (smsDenied) {
+        // Sideloaded apps (installed from a browser) get "restricted settings" on Android 13+:
+        // SEND_SMS can only be allowed from the app info screen, so lead the user there.
         AlertDialog(
             onDismissRequest = { smsDenied = false },
-            confirmButton = { TextButton(onClick = { smsDenied = false }) { Text("OK") } },
+            title = { Text(stringResource(R.string.sms_denied_title)) },
             text = { Text(stringResource(R.string.sms_denied)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    smsDenied = false
+                    context.startActivity(
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                }) { Text(stringResource(R.string.open_app_info)) }
+            },
+            dismissButton = { TextButton(onClick = { smsDenied = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

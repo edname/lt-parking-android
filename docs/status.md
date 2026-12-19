@@ -45,6 +45,15 @@ Vilnius first, then other Lithuanian cities.
   notification permission, Lithuanian UI on screen, phone reboot during an
   order.
 
+- 2026-12-19, owner's phone (Samsung, sideloaded 0.1.1 from a browser):
+  pressing Start showed the system dialog "App was denied access to SMS" —
+  Android's *restricted settings* for sideloaded apps; the runtime request
+  is refused without asking. Fix: the app's dialog now explains the steps
+  and opens the app info screen (⋮ → Allow restricted settings → SMS).
+  F-Droid installs are not affected (session installer).
+- "My location" now only centres the map; the zone under the user is just
+  the default zone for Start (owner's feedback).
+
 ## Open questions
 
 - Are the ArcGIS zone boundaries up to date with the latest boundary changes?
