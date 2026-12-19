@@ -1,0 +1,42 @@
+# LT Parking
+
+A simple Android app for paying for street parking in Lithuanian cities:
+see the paid parking zones on a map, pick your car, and start or stop
+parking with one tap. No account, no ads, no tracking.
+
+The first version targets **Vilnius**, where parking can be paid by SMS to
+the short number 1332. Other cities will follow.
+
+> Background: the m.Parking app, which many drivers used for years, has been
+> discontinued. LT Parking is an independent, open-source app and is not
+> affiliated with m.Parking, JUDU, Susisiekimo paslaugos or any municipality.
+
+## Status
+
+Research phase — see [`docs/status.md`](docs/status.md).
+
+## How payment works (Vilnius)
+
+The app prepares a standard SMS that you send from your own phone:
+
+| Action | SMS to 1332 |
+|---|---|
+| Start | `Start <zone> <plate>`, e.g. `Start M ABC123` |
+| Stop  | `Stop` |
+
+Zone codes: **M** blue, **R** red, **G** yellow, **Z** green. You pay through
+your mobile operator; requires a Lithuanian phone number. Details and sources:
+[`docs/zones-and-payment.md`](docs/zones-and-payment.md).
+
+## Zone data
+
+Zone boundaries come from the City of Vilnius public ArcGIS service. They are
+not stored in this repository; download them with:
+
+```sh
+scripts/fetch-zones.sh
+```
+
+## License
+
+GPL-3.0-or-later — see [`LICENSE`](LICENSE).

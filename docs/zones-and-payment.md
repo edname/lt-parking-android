@@ -1,0 +1,62 @@
+# Vilnius zones and payment
+
+Checked on 2026-12-19.
+
+## Zone geometry (verified)
+
+The public map at `https://map.sviesoforai.lt/map/` (embedded on judu.lt;
+config in `map/config/config.js`, group `paidParkingArea`) uses this ArcGIS
+MapServer:
+
+    https://arcgis.sviesoforai.lt/arcgis/rest/services/VIS/Vilnius_sde_dynamic/MapServer
+
+| Layer | Name | Geometry | Fields |
+|---|---|---|---|
+| 26 | Rinkliavos zonos (paid zones) | polygon | `zona` = `Melyna` / `Raudona` / `Geltona` / `Zalia` / `Aikstele` |
+| 17 | Rinkliavos zonų taškai (zone label points) | point | `vardas`, `aprasymas` (e.g. hourly price) |
+| 25 | Leidimų teritorijos (permit areas) | polygon | `id` only |
+
+Query without authentication (maxRecordCount 1000), WGS84 GeoJSON:
+
+    .../MapServer/26/query?where=1=1&outFields=*&outSR=4326&f=geojson
+
+Result on 2026-12-19: layer 26 — 78 polygons (Raudona 29, Geltona 24,
+Zalia 19, Aikstele 5, Melyna 1); layer 17 — 25 points; layer 25 — 44 polygons.
+Server colours (RGB): blue 0,112,255; red 255,0,0; yellow 255,255,0;
+green 76,230,0. Summer lake-side paid areas appear as thin yellow polygons.
+
+## SMS payment (official source: judu.lt)
+
+Source: https://judu.lt/en/for-drivers/by-sending-sms/
+
+- Short number **1332**; Lithuanian mobile numbers only.
+- Start: `Start X AAA000` — X = zone code: **M** blue, **R** red,
+  **G** yellow, **Z** green; AAA000 = plate number. No code listed for white.
+- Stop: `Stop`.
+- Wait for the operator's confirmation; an hourly reminder is sent by default.
+- No duration can be set: parking runs until `Stop` or the end of the paid
+  period of the day.
+- Other services: Litexpo `ON EXPO ABC123` to 1332; Park & Ride
+  `SV AAA000` to +370 616 019 54.
+- User guide (PDF): https://judu.lt/wp-content/uploads/2021/08/Parkingo-sms-naudotojo-gidas.pdf
+
+## Tariffs (official source: https://judu.lt/en/?p=71977)
+
+| Zone | Paid hours | Price |
+|---|---|---|
+| Blue | Mon–Sun 0–24 | €0.70 first hour, then €3.50 / €4.00 per hour |
+| Red | Mon–Sat 8–22 | €2.50 / h |
+| Yellow | Mon–Fri 8–20 | €1.00 / h |
+| Green | Mon–Fri 8–18 | €0.50 / h |
+| White | Mon–Sun 0–24 | €0.20 / h |
+
+Summer (1 May – 30 Sep), Mon–Sun 8–20: paid near Karačiūnų, Žaliųjų Ežerų,
+Balžio and Vaidilutės streets (lakes / beach).
+Paying for a zone also allows parking in cheaper zones.
+
+## Relation to m.Parking (hypothesis)
+
+The m.Parking package was `lt.sisp.itero.parking.client`; "SISP" is
+Susisiekimo paslaugos, which also runs the sviesoforai.lt map (its icon font
+is `SISP.ttf`). m.Parking most likely used the same ArcGIS zones. Not
+verifiable without the original APK.
