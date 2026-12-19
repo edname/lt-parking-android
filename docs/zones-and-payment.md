@@ -40,6 +40,22 @@ Source: https://judu.lt/en/for-drivers/by-sending-sms/
   `SV AAA000` to +370 616 019 54.
 - User guide (PDF): https://judu.lt/wp-content/uploads/2021/08/Parkingo-sms-naudotojo-gidas.pdf
 
+### Real replies (owner's phone, 2026-11-24 and 2026-12-19, plate anonymised)
+
+Observed by the owner with a real Lithuanian SIM:
+
+| Sent | Reply (sender 1332) |
+|---|---|
+| `Start g abc123` (lower case works) | `ABC123 stovejimas Geltonoji 8-20h Vilnius uzsakytas nuo 2026-11-24 14:16:53 val. Paslaugai sustabdyti siuskite STOP trumpuoju numeriu 1332` |
+| `Start r ABC123` | `ABC123 stovejimas Raudonoji 8-22h Vilnius uzsakytas nuo 2026-12-19 12:17:31 val. Paslaugai sustabdyti siuskite STOP trumpuoju numeriu 1332` |
+| — (about 1 h after start) | `Primename, kad uzsakete ABC123 mokamo stovejimo paslauga. Noredami sustabdyti paslauga siuskite STOP trumpuoju numeriu 1332` |
+| `Stop` | `ABC123 nuo 2026-11-24 15:55:59 mokamo stovėjimo paslauga sustabdyta.` |
+
+- Zone code and plate are case-insensitive; the reply echoes the plate in
+  upper case, the zone name and its paid hours.
+- The confirmation arrives within seconds; `Stop` (mixed case) is accepted.
+- The hourly reminder SMS is real (matches judu.lt).
+
 ## Tariffs (official source: https://judu.lt/en/?p=71977)
 
 | Zone | Paid hours | Price |

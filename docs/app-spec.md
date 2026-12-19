@@ -109,6 +109,6 @@ flavours (A for GitHub/F-Droid, B for Play).
 
 - White zone: judu.lt lists no SMS code — can it be paid by SMS at all?
 - Dual-SIM: which SIM sends (Start and Stop must come from the same number).
-- Is `Stop` case-insensitive; does `STOP <plate>` (m.Parking UI) also work?
+- Does `STOP <plate>` (m.Parking UI) also work? (`Stop` is verified.)
 - Does a Stop after the paid period cause any charge or error SMS?
 - Other cities: Kaunas, Klaipėda, Trakai — SMS formats and zone sources.
