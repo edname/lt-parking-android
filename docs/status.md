@@ -19,6 +19,13 @@ Vilnius first, then other Lithuanian cities.
 - Vilnius SMS payment format and tariffs recorded from judu.lt (official source).
 - Name chosen: **LT Parking** (see [`naming.md`](naming.md)).
 
+- Got the genuine m.Parking 2.4.4 APK (`lt.sisp.itero.parking.client`,
+  signer O=Itero). Static analysis in [`mparking-analysis.md`](mparking-analysis.md):
+  React Native app, backend `mtis2.m-transportas.lt` (still alive, needs
+  operator/PIN auth), payment by operator billing or bank card, zones
+  downloaded at runtime as a SQLite DB, zone auto-detection by GPS.
+  Conclusion: keep the SMS + public ArcGIS approach.
+
 ## Open questions
 
 - Are the ArcGIS zone boundaries up to date with the latest boundary changes?
