@@ -1,7 +1,7 @@
 # Research: how Vilnius parking apps work and what they collect
 
 Before writing LT Parking we took apart the apps Vilnius drivers use to pay
-for parking — partly to learn how they work, partly out of curiosity, and to
+for parking (and one more we found on Google Maps) — partly to learn how they work, partly out of curiosity, and to
 be fully open about why this app looks the way it does. Everything here was
 done in December 2026 on apps installed from Google Play.
 
@@ -10,6 +10,7 @@ done in December 2026 on apps installed from Google Play.
 | m.Parking | 2.4.4 | SĮ „Susisiekimo paslaugos“ (built by Itero) — discontinued | [mparking-analysis.md](mparking-analysis.md) |
 | JUDU | 1.11.0 | SĮ „Susisiekimo paslaugos“ — m.Parking's successor | [judu-analysis.md](judu-analysis.md) |
 | UNIPARK | 4.20.1 | UAB „Stova“ (built by IT Girnos) | [unipark-analysis.md](unipark-analysis.md) |
+| ParkavimasMieste | 1.0.14 | private car parks (ADC Parking platform) | [parkavimasmieste-analysis.md](parkavimasmieste-analysis.md) |
 
 ## How we looked
 
@@ -80,6 +81,11 @@ when they run.
 - **UNIPARK** is a capable commercial app (many cities, car parks, EV
   charging, Android Auto). It needs an account and carries Firebase and
   AppsFlyer.
+- **ParkavimasMieste** is a different thing altogether: payment for private
+  supermarket / shopping-centre car parks with plate cameras, card charged
+  on exit. The app is a WebView around their web site, has no trackers of
+  its own, and is rated 1.3★ mostly because plates were not found and
+  people had to pay at the machine anyway.
 - **LT Parking** does one thing. It needs the SMS permissions because SMS is
   its only way to pay — and that is also why it cannot be on Google Play.
 

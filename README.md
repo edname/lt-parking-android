@@ -63,7 +63,7 @@ F-Droid). Because of that, Android 13+ treats the SMS permission as a
 ## Research
 
 Before building, we took apart the apps Vilnius drivers use — m.Parking,
-JUDU and UNIPARK — to see how they work and what they collect: permissions,
+JUDU, UNIPARK and ParkavimasMieste — to see how they work and what they collect: permissions,
 SDKs and trackers, back ends, privacy policies. Method, findings and a side
 by side comparison: **[`docs/research.md`](docs/research.md)**.
 
