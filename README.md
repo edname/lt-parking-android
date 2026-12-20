@@ -135,15 +135,55 @@ scripts/fetch-zones.sh
 
 ## Install
 
-Download the APK from [Releases](https://github.com/edname/lt-parking-android/releases).
-Android 13+ blocks the SMS permission for apps installed from a browser
-("restricted setting"). To allow it: *Settings → Apps → LT Parking → ⋮ →
-Allow restricted settings*, then *Permissions → SMS → Allow*. The app shows
-these steps when the permission is missing.
+No root, no Google Play and no account needed — any Android 8.0+ phone.
 
-Tip: installing through [Obtainium](https://github.com/ImranR98/Obtainium)
-(add this repository's URL) avoids the restricted-setting step and keeps the
-app updated from GitHub Releases.
+### Recommended: Obtainium (automatic updates)
+
+[Obtainium](https://github.com/ImranR98/Obtainium) installs apps straight
+from their GitHub releases and keeps them up to date.
+
+1. Install Obtainium (from its GitHub releases or F-Droid).
+2. In Obtainium tap **Add app** and paste this repository's URL:
+   `https://github.com/edname/lt-parking-android`
+3. Tap **Add**, then **Install**.
+4. Open LT Parking and allow **SMS** (and location, if you want the map to
+   find your zone).
+
+Obtainium checks for new releases and offers the update — no need to come
+back here. Because it installs apps the way an app store does, Android does
+**not** block the SMS permission ("restricted setting") for it.
+
+### Manual: download the APK
+
+1. Download `lt-parking-<version>.apk` from
+   [Releases](https://github.com/edname/lt-parking-android/releases/latest)
+   and open it. Allow your browser / file manager to install apps if asked.
+2. Android 13+ blocks the SMS permission for apps installed this way. Open
+   *Settings → Apps → LT Parking → ⋮ → Allow restricted settings*, then
+   *Permissions → SMS → Allow*. The app shows these steps and opens the right
+   page when the permission is missing.
+3. Updates are not automatic: download the new APK and install it over the
+   old one (your history and settings stay).
+
+### Permissions the app asks for
+
+| Permission | Why | Required |
+|---|---|---|
+| Send SMS | Start / Stop messages to 1332 — the payment itself | yes |
+| Receive SMS | Read 1332's replies (confirmed, already running, stopped). Only messages from 1332 are read | optional |
+| Location | Show where you are and which zone you are in | optional |
+| Notifications, exact alarms | Running-parking notification, reminder, automatic Stop on time | yes |
+| Internet | Map tiles (OpenFreeMap) and zone data (City of Vilnius open data) — nothing about you is sent | yes |
+| Run at startup | Restore the automatic Stop after the phone restarts | yes |
+
+### Verify the APK
+
+Every release lists the APK's SHA-256. The signing certificate is always:
+
+`14:47:59:01:58:0C:2F:F4:00:6B:6D:B8:9E:B1:61:F0:B8:13:2B:D7:D5:38:4C:82:50:DF:4B:00:E2:8F:7B:C8`
+
+Check with `apksigner verify --print-certs lt-parking-<version>.apk`. An
+update signed with a different key will not install over the app.
 
 ## Build
 
