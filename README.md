@@ -1,26 +1,54 @@
-# LT Parking
+# LT Parking — privacy-friendly parking payment app for Vilnius (m.Parking alternative)
 
-A small, fast Android app for paying for street parking in Lithuanian cities.
-Open it, see the paid zones around you, press **Start** — and forget about
-it: the app stops the parking for you when your time is up.
+**LT Parking** is a small, free and open-source Android app for paying for
+street parking in Vilnius, Lithuania, by SMS. See the paid parking zones on a
+map, press **Start**, and the app stops the parking for you when your time is
+up. A simple alternative for drivers who used **m.Parking**.
 
-No account, no PIN, no card details, no ads, no tracking.
+No account, no PIN, no card details, no ads, no analytics, no tracking.
 
-## Why this app exists
+## Why we built it
 
-For years many Vilnius drivers paid for parking with the m.Parking app. It
-was discontinued and replaced by a larger combined app. LT Parking was
-started to keep the part that mattered most: a quick way to start and stop
-paid parking, with the zones on a map.
+For years many Vilnius drivers paid for parking with the **m.Parking** app.
+m.Parking has been discontinued, and parking was moved into **JUDU**, a single
+combined app for the city's mobility services.
 
-There are other good options — for example the UNIPARK app also covers the
-Vilnius zones and adds card and bank payments, private car parks and EV
-charging, if you are happy to create an account. LT Parking stays
-deliberately small: it only uses the city's SMS service, so it needs no
-account and nothing about you leaves your phone except the SMS itself.
+We did not want to follow the "one app for everything" approach. Putting
+parking, public transport and the rest into one app with one account means
+more of your daily movements are collected in one place. We only wanted to
+pay for parking — quickly, and without being tracked more than necessary.
+
+So we made our own, privacy-oriented app: it uses the city's existing SMS
+parking service (short number **1332**), keeps everything on your phone and
+talks to nobody except your mobile operator. There are other options too —
+for example the UNIPARK app also covers the Vilnius zones if you are happy to
+create an account.
 
 LT Parking is an independent, open-source project and is not affiliated with
 m.Parking, JUDU, UNIPARK, Susisiekimo paslaugos or any municipality.
+
+## Privacy
+
+- No account, no registration, no phone number or e-mail asked.
+- No analytics, crash reporting, advertising IDs or trackers.
+- Your cars, active parking and history are stored **only on your phone**.
+- The only network traffic: map tiles (OpenFreeMap) and the public zone map of
+  the City of Vilnius. Payments go as normal SMS through your mobile operator.
+
+## Why the app asks for SMS permissions
+
+Paying by SMS is the **only** payment method the app uses: the parking fee is
+added to your mobile operator's bill. That is why LT Parking needs:
+
+- **Send SMS** — to send `Start <zone> <plate>` and `Stop` to 1332. Without it
+  the app simply cannot start or stop parking.
+- **Receive SMS** — to read the replies **from 1332 only** (confirmed, already
+  running, stopped, error). All other messages are ignored.
+
+Google Play allows these permissions only for default SMS apps, so LT Parking
+is **not on Google Play**. It is distributed as an APK on GitHub (and later
+F-Droid). Because of that, Android 13+ treats the SMS permission as a
+"restricted setting" — see [Install](#install) for the one-time steps.
 
 ## What it does
 
@@ -73,9 +101,9 @@ Android 13+ blocks the SMS permission for apps installed from a browser
 Allow restricted settings*, then *Permissions → SMS → Allow*. The app shows
 these steps when the permission is missing.
 
-The SMS permission covers two things: sending `Start`/`Stop` to 1332 and
-reading the replies **from 1332 only** (confirmed / already running / stopped /
-error). Other messages are ignored; nothing leaves the phone.
+Tip: installing through [Obtainium](https://github.com/ImranR98/Obtainium)
+(add this repository's URL) avoids the restricted-setting step and keeps the
+app updated from GitHub Releases.
 
 ## Build
 
