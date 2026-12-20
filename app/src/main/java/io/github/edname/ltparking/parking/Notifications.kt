@@ -13,6 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import io.github.edname.ltparking.MainActivity
 import io.github.edname.ltparking.R
+import io.github.edname.ltparking.ui.money
 import io.github.edname.ltparking.ui.zoneName
 import java.time.Instant
 import java.time.ZonedDateTime
@@ -49,30 +50,44 @@ object Notifications {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    fun showActive(context: Context, s: Session) {
-        val text = if (s.stopAtMillis != null) context.getString(R.string.notif_active_auto_stop, hhmm(s.endsAtMillis))
-        else context.getString(R.string.notif_active_ends_itself, hhmm(s.endsAtMillis))
-        val n = NotificationCompat.Builder(context, CHANNEL_ACTIVE)
+    /**
+     * The ongoing notification: time parked (a live chronometer), cost so far and the planned
+     * end with its cost. The cost changes once per billing step, so the next update is scheduled
+     * for then.
+     */
+    fun showActive(context: Context, s: Session, nowMillis: Long = System.currentTimeMillis()) {
+        val tariff = Tariffs.of(s.zone)
+        val end = hhmm(s.endsAtMillis)
+        val cost = if (tariff != null) context.getString(
+            R.string.notif_active_cost,
+            money(LiveCost.soFar(tariff, s.startedAtMillis, nowMillis)), end,
+            money(LiveCost.planned(tariff, s.startedAtMillis, s.endsAtMillis)),
+        ) else context.getString(R.string.notif_active_until, end)
+        val how = if (s.stopAtMillis != null) context.getString(R.string.notif_active_auto_stop)
+        else context.getString(R.string.notif_active_ends_itself)
+        val b = NotificationCompat.Builder(context, CHANNEL_ACTIVE)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.notif_active_title, zoneName(context, s.zone), s.plate))
-            .setContentText(
-                when (s.confirmation) {
-                    Confirmation.CONFIRMED -> context.getString(R.string.confirmed_prefix, text)
-                    Confirmation.ALREADY_RUNNING -> context.getString(R.string.already_running_prefix, text)
-                    Confirmation.WAITING -> text
-                }
-            )
+            .setContentText(cost)
+            .setStyle(NotificationCompat.BigTextStyle().bigText("$cost\n$how"))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setWhen(s.endsAtMillis)
+            .setSilent(true)
+            .setWhen(s.startedAtMillis)
             .setShowWhen(true)
             .setUsesChronometer(true)
-            .setChronometerCountDown(true)
             .setContentIntent(openApp(context))
             .addAction(0, context.getString(R.string.action_stop_now), ParkingController.actionIntent(context, ParkingController.ACTION_STOP_NOW))
             .addAction(0, context.getString(R.string.action_extend_30), ParkingController.actionIntent(context, ParkingController.ACTION_EXTEND, 30))
-            .build()
-        notify(context, ID_ACTIVE, n)
+        when (s.confirmation) {
+            Confirmation.CONFIRMED -> b.setSubText(context.getString(R.string.status_confirmed))
+            Confirmation.ALREADY_RUNNING -> b.setSubText(context.getString(R.string.status_already_running))
+            Confirmation.WAITING -> {}
+        }
+        notify(context, ID_ACTIVE, b.build())
+        ParkingController.scheduleRefresh(
+            context, tariff?.let { LiveCost.nextChange(it, s.startedAtMillis, nowMillis, s.endsAtMillis) },
+        )
     }
 
     fun cancelActive(context: Context) = NotificationManagerCompat.from(context).cancel(ID_ACTIVE)

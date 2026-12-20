@@ -20,6 +20,7 @@ object ParkingController {
     const val ACTION_ENDED = "io.github.edname.ltparking.ENDED"
     const val ACTION_REMIND = "io.github.edname.ltparking.REMIND"
     const val ACTION_EXTEND = "io.github.edname.ltparking.EXTEND"
+    const val ACTION_REFRESH = "io.github.edname.ltparking.REFRESH"
     const val EXTRA_MINUTES = "minutes"
 
     private const val RETRY_DELAY_MS = 30_000L
@@ -145,9 +146,21 @@ object ParkingController {
         if (remindMin > 0 && remindAt > System.currentTimeMillis()) setAlarm(context, remindAt, alarmIntent(context, ACTION_REMIND))
     }
 
+    /**
+     * Redraws the notification when the cost goes up. Not a wake-up alarm: while the screen is
+     * off nobody sees it, and it is delivered as soon as the phone wakes.
+     */
+    fun scheduleRefresh(context: Context, atMillis: Long?) {
+        val am = context.getSystemService(AlarmManager::class.java)
+        val pi = alarmIntent(context, ACTION_REFRESH)
+        if (atMillis == null) { am.cancel(pi); return }
+        if (canScheduleExact(context)) am.setExact(AlarmManager.RTC, atMillis, pi)
+        else am.set(AlarmManager.RTC, atMillis, pi)
+    }
+
     fun cancelAlarms(context: Context) {
         val am = context.getSystemService(AlarmManager::class.java)
-        listOf(ACTION_STOP, ACTION_ENDED, ACTION_REMIND).forEach { am.cancel(alarmIntent(context, it)) }
+        listOf(ACTION_STOP, ACTION_ENDED, ACTION_REMIND, ACTION_REFRESH).forEach { am.cancel(alarmIntent(context, it)) }
     }
 
     private fun setAlarm(context: Context, atMillis: Long, pi: PendingIntent) {
@@ -189,6 +202,8 @@ class ParkingAlarmReceiver : BroadcastReceiver() {
             ParkingController.ACTION_ENDED -> ParkingController.ended(context)
             ParkingController.ACTION_REMIND ->
                 ParkingStore.get(context).session.value?.let { Notifications.reminder(context, it) }
+            ParkingController.ACTION_REFRESH ->
+                ParkingStore.get(context).session.value?.let { Notifications.showActive(context, it) }
             ParkingController.ACTION_EXTEND ->
                 ParkingController.extend(context, intent.getLongExtra(ParkingController.EXTRA_MINUTES, 30))
         }

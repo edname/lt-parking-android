@@ -100,6 +100,9 @@ to pay.
   the SMS to 1332 itself.
 - **Automatic Stop** — at the end the app sends `Stop`, with a reminder a few
   minutes before and +30 min / +1 h from the notification.
+- **Live notification** — how long you have been parked (a running clock),
+  the cost so far and the cost until the planned end, e.g.
+  *Now ≈ 1.40 € · until 13:17 ≈ 3.50 €*.
 - **History** — finished parkings with times and an estimated cost, and
   this month's total; stored only on the phone.
 - **Knows the replies** — reads the answers from 1332 (only from 1332):
