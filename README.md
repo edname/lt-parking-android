@@ -1,11 +1,20 @@
 # LT Parking — privacy-friendly parking payment app for Vilnius (m.Parking alternative)
 
+**English** · [Lietuviškai](README.lt.md) · [Website](https://edname.github.io/lt-parking-android/)
+
 **LT Parking** is a small, free and open-source Android app for paying for
 street parking in Vilnius, Lithuania, by SMS. See the paid parking zones on a
 map, press **Start**, and the app stops the parking for you when your time is
 up. A simple alternative for drivers who used **m.Parking**.
 
 No account, no PIN, no card details, no ads, no analytics, no tracking.
+
+<p>
+<img src="site/img/en-1-map.jpg" width="190" alt="Map of Vilnius paid parking zones">
+<img src="site/img/en-2-zone.jpg" width="190" alt="Zone card with paid hours and prices">
+<img src="site/img/en-3-start.jpg" width="190" alt="Start parking by SMS to 1332">
+<img src="site/img/en-5-active.jpg" width="190" alt="Active parking with automatic Stop">
+</p>
 
 ## Why we built it
 
@@ -197,6 +206,23 @@ Requires JDK 17+ and the Android SDK.
 ```
 
 The APK is written to `app/build/outputs/apk/debug/`.
+
+## FAQ
+
+**Does m.Parking still work?** No. The m.Parking app has been discontinued;
+parking in Vilnius moved to the JUDU app. Paying by SMS to 1332 still works —
+that is what LT Parking uses.
+
+**How do I pay for parking in Vilnius by SMS?** Send `Start R ABC123` to 1332
+(zone code M blue, R red, G yellow, Z green; then your plate), and `Stop` to
+end it. The fee goes on your phone bill. LT Parking sends both for you.
+
+**Do I need an account?** No. Your plate is stored only on your phone.
+
+**Why is it not on Google Play?** Google Play allows the SMS permission only
+for default SMS apps. Install from GitHub, best through Obtainium.
+
+**Other cities?** Vilnius only for now.
 
 ## License
 

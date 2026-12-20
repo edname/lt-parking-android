@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edname.github.io/lt-parking-android/sitemap.xml

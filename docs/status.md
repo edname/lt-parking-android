@@ -87,3 +87,17 @@ Vilnius first, then other Lithuanian cities.
 - Zone data licence / terms of use — check before shipping data in the app.
 - Other cities (Kaunas, Klaipėda, Trakai…): payment methods and zone sources.
 - Can the app send the SMS itself, or only prefill it (Play SMS permission policy)?
+
+## 2026-12-20: notification cost, SEO and website
+
+- Ongoing notification: chronometer counts up from the start; text "Now ≈ X € ·
+  until HH:MM ≈ Y €"; redrawn at each new 12-min billing step via a non-wake-up
+  RTC alarm (`ACTION_REFRESH`). `LiveCost` + 6 tests. Verified on the emulator
+  (0.70 € → 1.40 € after moving the clock 13 min). Goes into 0.1.5.
+- SEO, owner's goal: people searching "m.parking" in Lithuanian should find the repo.
+  Owner approved Lithuanian text in the repo as an exception: `README.lt.md` and
+  a GitHub Pages site in `site/` (LT at `/`, EN at `/en/`, JSON-LD
+  SoftwareApplication + FAQPage, hreflang, sitemap, robots), deployed by
+  `.github/workflows/pages.yml`. Screenshots in `site/img/` come from the
+  emulator (plate ABC123). Pages must be enabled once by the owner
+  (Settings → Pages → Source: GitHub Actions). About text in `private/github-about.txt`.
