@@ -18,6 +18,13 @@ parking, public transport and the rest into one app with one account means
 more of your daily movements are collected in one place. We only wanted to
 pay for parking — quickly, and without being tracked more than necessary.
 
+What we found in JUDU 1.11.0 (details: [`docs/judu-analysis.md`](docs/judu-analysis.md)):
+it needs an account; it ships Firebase Analytics with a user ID and
+advertising-ID collection on, the Singular marketing-attribution SDK,
+Microsoft Clarity session analytics and the Meta (Facebook) SDK. To be fair:
+it does not ask for background location, and its Facebook auto-logging is
+off. It is not spyware — just much more than paying for parking needs.
+
 So we made our own, privacy-oriented app: it uses the city's existing SMS
 parking service (short number **1332**), keeps everything on your phone and
 talks to nobody except your mobile operator. There are other options too —
@@ -34,6 +41,9 @@ m.Parking, JUDU, UNIPARK, Susisiekimo paslaugos or any municipality.
 - Your cars, active parking and history are stored **only on your phone**.
 - The only network traffic: map tiles (OpenFreeMap) and the public zone map of
   the City of Vilnius. Payments go as normal SMS through your mobile operator.
+- Honest note: paying by SMS is not anonymous — the city's 1332 service sees
+  your phone number, plate, zone and times, as with any parking payment.
+  LT Parking only avoids the extra layer: account, analytics, ad IDs.
 
 ## Why the app asks for SMS permissions
 
