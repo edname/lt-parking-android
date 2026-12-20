@@ -31,6 +31,24 @@ talks to nobody except your mobile operator. There are other options too —
 for example the UNIPARK app also covers the Vilnius zones if you are happy to
 create an account.
 
+### Why not just send the SMS by hand?
+
+Paying by SMS to 1332 works well — no account, no app, the fee goes on your
+phone bill. But doing it by hand has two real problems:
+
+- **You cannot schedule the stop.** The parking runs until you send `Stop`.
+  If you know you will stay one hour and then forget, you keep paying. The
+  service only sends a reminder about an hour after the start, so you may
+  find out late and **pay for time you did not use**.
+- **You often do not know which zone you are in.** The SMS needs the zone
+  code (`M`, `R`, `G`, `Z`), and street signs are easy to miss. Sending the
+  wrong code means paying the wrong tariff — or getting a fine.
+
+LT Parking keeps the SMS payment and fixes exactly these two things: you
+pick how long you stay and the app **sends `Stop` for you on time** (with a
+reminder before), and a **map of the zones with your location** shows which
+zone you are in, its prices and when it is free.
+
 LT Parking is an independent, open-source project and is not affiliated with
 m.Parking, JUDU, UNIPARK, Susisiekimo paslaugos or any municipality.
 
