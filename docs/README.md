@@ -6,3 +6,4 @@
 - [`mparking-analysis.md`](mparking-analysis.md) — static analysis of the original m.Parking 2.4.4.
 - [`naming.md`](naming.md) — why the app is called LT Parking.
 - [`release.md`](release.md) — signing key and release steps.
+- [unipark-analysis.md](unipark-analysis.md) — UNIPARK app (Vilnius zones, account, payment methods) compared with LT Parking
