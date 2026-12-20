@@ -70,19 +70,25 @@ object ParkingController {
         Notifications.showActive(context, updated)
     }
 
-    /** Sends Stop now and clears the session. */
-    fun stop(context: Context) {
+    /** Ends the session and writes it to the history. */
+    private fun finish(context: Context, endedAtMillis: Long, reason: EndReason) {
         val store = ParkingStore.get(context)
         cancelAlarms(context)
+        store.session.value?.let { store.addHistory(HistoryEntry.of(it, endedAtMillis, reason)) }
         store.setSession(null)
+    }
+
+    /** Sends Stop now and clears the session. */
+    fun stop(context: Context, reason: EndReason = EndReason.STOPPED) {
+        finish(context, System.currentTimeMillis(), reason)
         Notifications.cancelActive(context)
         SmsSender.send(context, SmsSender.STOP_TEXT, SmsSender.KIND_STOP)
     }
 
     /** The paid period ended: the order ended by itself, nothing to send. */
     fun ended(context: Context) {
-        cancelAlarms(context)
-        ParkingStore.get(context).setSession(null)
+        val s = ParkingStore.get(context).session.value
+        finish(context, s?.endsAtMillis ?: System.currentTimeMillis(), EndReason.PERIOD_ENDED)
         Notifications.cancelActive(context)
         Notifications.alert(context, Notifications.Alert.ENDED)
     }
@@ -102,9 +108,8 @@ object ParkingController {
     }
 
     /** 1332 confirmed a Stop that the app did not send (for example from the SMS app). */
-    fun stoppedElsewhere(context: Context) {
-        cancelAlarms(context)
-        ParkingStore.get(context).setSession(null)
+    fun stoppedElsewhere(context: Context, stoppedAtMillis: Long) {
+        finish(context, stoppedAtMillis, EndReason.STOPPED_ELSEWHERE)
         Notifications.cancelActive(context)
         Notifications.alert(context, Notifications.Alert.STOPPED_ELSEWHERE)
     }
@@ -121,7 +126,7 @@ object ParkingController {
         val s = ParkingStore.get(context).session.value ?: return
         val due = s.stopAtMillis ?: s.endsAtMillis
         if (due <= System.currentTimeMillis()) {
-            if (s.stopAtMillis != null) stop(context) else ended(context)
+            if (s.stopAtMillis != null) stop(context, EndReason.AUTO_STOP) else ended(context)
         } else {
             scheduleAlarms(context, s)
             Notifications.showActive(context, s)
@@ -172,9 +177,10 @@ object ParkingController {
 class ParkingAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            ParkingController.ACTION_STOP, ParkingController.ACTION_STOP_NOW -> {
+            ParkingController.ACTION_STOP ->
+                if (ParkingStore.get(context).session.value != null) ParkingController.stop(context, EndReason.AUTO_STOP)
+            ParkingController.ACTION_STOP_NOW ->
                 if (ParkingStore.get(context).session.value != null) ParkingController.stop(context)
-            }
             ParkingController.ACTION_STOP_RETRY ->
                 SmsSender.send(
                     context, SmsSender.STOP_TEXT, SmsSender.KIND_STOP,

@@ -40,7 +40,7 @@ class SmsReplyReceiver : BroadcastReceiver() {
                     val stoppedAt = reply.atMillis ?: nowMillis
                     if (s == null) Notifications.alert(context, Notifications.Alert.STOP_CONFIRMED)
                     else if (stoppedAt + SLACK_MS >= s.startedAtMillis && nowMillis - s.startedAtMillis > SLACK_MS) {
-                        ParkingController.stoppedElsewhere(context)
+                        ParkingController.stoppedElsewhere(context, stoppedAt)
                     }
                 }
                 ReplyKind.REMINDER -> Unit

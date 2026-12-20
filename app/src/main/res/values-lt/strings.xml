@@ -93,4 +93,15 @@
     <string name="sms_confirmed">1332 patvirtino.</string>
     <string name="sms_already_running">1332: šiam automobiliui stovėjimas jau vyko (pradėtas anksčiau). Programa jį sustabdys %1$s.</string>
     <string name="service_reply">%1$s atsakė: %2$s</string>
+    <string name="history_title">Istorija</string>
+    <string name="history_empty">Baigtų parkavimų dar nėra.</string>
+    <string name="history_month_total">Šį mėnesį: ≈ %1$s · parkavimų: %2$d</string>
+    <string name="history_estimate_note">Apskaičiuota pagal miesto tarifus; operatoriaus sąskaitoje gali būti paslaugos mokestis.</string>
+    <string name="history_clear">Išvalyti</string>
+    <string name="history_clear_confirm">Ištrinti visą parkavimų istoriją iš šio telefono?</string>
+    <string name="history_reason_stopped">Sustabdėte jūs</string>
+    <string name="history_reason_auto">Sustabdyta automatiškai</string>
+    <string name="history_reason_period">Baigėsi kartu su mokamomis valandomis</string>
+    <string name="history_reason_elsewhere">Sustabdyta ne per programą</string>
+    <string name="history_already_running">jau vyko, pradėta anksčiau</string>
 </resources>

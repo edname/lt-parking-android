@@ -32,6 +32,8 @@ m.Parking, JUDU, UNIPARK, Susisiekimo paslaugos or any municipality.
   the SMS to 1332 itself.
 - **Automatic Stop** — at the end the app sends `Stop`, with a reminder a few
   minutes before and +30 min / +1 h from the notification.
+- **History** — finished parkings with times and an estimated cost, and
+  this month's total; stored only on the phone.
 - **Knows the replies** — reads the answers from 1332 (only from 1332):
   confirmed, already running (started earlier), stopped, or an error.
 

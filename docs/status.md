@@ -68,6 +68,18 @@ Vilnius first, then other Lithuanian cities.
   Verified on the emulator with `adb emu sms send 1332 …` for every case;
   6 parser unit tests. Not yet seen on a real phone.
 
+- 2026-12-20: looked at the UNIPARK app (docs/unipark-analysis.md); it already
+  covers Vilnius zones with an account. Owner's choice: keep LT Parking small
+  (no account, no PIN) and borrow only what fits. First pick: **parking
+  history** (0.1.4) — every finished parking (stopped by user, automatic stop,
+  end of paid hours, stopped outside the app) is saved on the phone with the
+  estimated price (paid minutes × city tariff, no operator fee), plus this
+  month's total; "already running" orders are marked because their real start
+  is earlier. Up to 200 entries, "Clear" deletes them. 4 unit tests; checked
+  on the emulator with injected 1332 replies.
+  Other ideas offered but not chosen yet: address search (OpenStreetMap),
+  quick start (repeat last / Quick Settings tile), prices on the map.
+
 ## Open questions
 
 - Are the ArcGIS zone boundaries up to date with the latest boundary changes?

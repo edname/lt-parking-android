@@ -66,6 +66,24 @@ class ParkingStore private constructor(private val prefs: SharedPreferences) {
         _session.value = s
     }
 
+    private val _history = MutableStateFlow(readHistory())
+    /** Finished parkings, newest first. */
+    val history: StateFlow<List<HistoryEntry>> = _history.asStateFlow()
+
+    fun addHistory(e: HistoryEntry) = writeHistory((listOf(e) + _history.value).take(MAX_HISTORY))
+
+    fun clearHistory() = writeHistory(emptyList())
+
+    private fun writeHistory(list: List<HistoryEntry>) {
+        prefs.edit().putString(KEY_HISTORY, JSONArray(list.map { it.toJson() }).toString()).apply()
+        _history.value = list
+    }
+
+    private fun readHistory(): List<HistoryEntry> =
+        prefs.getString(KEY_HISTORY, null)?.let { s ->
+            runCatching { JSONArray(s).let { a -> (0 until a.length()).map { HistoryEntry.fromJson(a.getJSONObject(it)) } } }.getOrNull()
+        } ?: emptyList()
+
     /** Remembers [plate] as the most recently used car. */
     fun rememberPlate(plate: String) {
         val list = listOf(plate) + _plates.value.filterNot { it == plate }
@@ -101,6 +119,8 @@ class ParkingStore private constructor(private val prefs: SharedPreferences) {
         private const val KEY_REMINDER = "reminderMinutes"
         private const val KEY_NOTICE = "noticeAccepted"
         private const val MAX_PLATES = 5
+        private const val KEY_HISTORY = "history"
+        private const val MAX_HISTORY = 200
 
         @Volatile private var instance: ParkingStore? = null
 

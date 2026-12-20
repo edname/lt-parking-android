@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.AlertDialog
@@ -39,6 +40,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -103,6 +105,7 @@ fun MainScreen() {
     var showZone by remember { mutableStateOf(false) }
     var showStart by remember { mutableStateOf(false) }
     // Zone under the user's position: only a default for Start, nothing opens by itself.
+    var showHistory by remember { mutableStateOf(false) }
     var locationZone by remember { mutableStateOf<ZonePolygon?>(null) }
     var locationOn by remember { mutableStateOf(hasLocation(context)) }
     var recenter by remember { mutableIntStateOf(0) }
@@ -149,6 +152,10 @@ fun MainScreen() {
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(16.dp),
             horizontalAlignment = Alignment.End,
         ) {
+            SmallFloatingActionButton(onClick = { showHistory = true }) {
+                Icon(Icons.Filled.DateRange, stringResource(R.string.history_title))
+            }
+            Spacer(Modifier.height(8.dp))
             FloatingActionButton(onClick = {
                 if (locationOn) recenter++
                 else locationLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
@@ -175,6 +182,13 @@ fun MainScreen() {
         }
     }
 
+    if (showHistory) {
+        val history by store.history.collectAsState()
+        ModalBottomSheet(onDismissRequest = { showHistory = false }) {
+            HistorySheet(history, now) { store.clearHistory() }
+        }
+    }
+
     if (showStart) {
         ModalBottomSheet(onDismissRequest = { showStart = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
             StartSheet((zone ?: locationZone)?.zone, store, now) { color, plate, minutes ->
@@ -190,7 +204,7 @@ private fun hasLocation(context: android.content.Context) =
         ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
 @Composable
-private fun ZoneDot(zone: ZoneColor, size: Int = 20) {
+internal fun ZoneDot(zone: ZoneColor, size: Int = 20) {
     Box(Modifier.size(size.dp).background(Color(zone.argb), CircleShape))
 }
 
