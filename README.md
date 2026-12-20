@@ -60,6 +60,18 @@ is **not on Google Play**. It is distributed as an APK on GitHub (and later
 F-Droid). Because of that, Android 13+ treats the SMS permission as a
 "restricted setting" — see [Install](#install) for the one-time steps.
 
+## Research
+
+Before building, we took apart the apps Vilnius drivers use — m.Parking,
+JUDU and UNIPARK — to see how they work and what they collect: permissions,
+SDKs and trackers, back ends, privacy policies. Method, findings and a side
+by side comparison: **[`docs/research.md`](docs/research.md)**.
+
+Short version: m.Parking was simple and is gone; JUDU and UNIPARK need an
+account and carry analytics and marketing SDKs; LT Parking needs no account
+and has none — but needs the SMS permission, because SMS is its only way
+to pay.
+
 ## What it does
 
 - **Zone map** — the paid zones of Vilnius in their colours (city open data),

@@ -12,7 +12,7 @@ both gitignored); only this summary is published.
   target SDK 36. Signer `CN=Jarek Skuder, O=IT GIRNOS, L=Vilnius`,
   cert SHA-256 `f220432e…2bd2`; Google Play source stamp. (APK)
 - Native Kotlin + Jetpack Compose, Mapbox maps, Android Auto (car app). (APK)
-- Trackers/analytics: Firebase Analytics + Messaging, AppsFlyer,
+- Trackers/analytics: Firebase Analytics + Messaging + Crashlytics, AppsFlyer,
   `AD_ID` and ad-services attribution permissions. (APK)
 - Brand owner UAB „Stova“; accepted for Vilnius street zones (blue, red,
   yellow, green) since 2021 after a tender by SĮ „Susisiekimo paslaugos“. (web)
